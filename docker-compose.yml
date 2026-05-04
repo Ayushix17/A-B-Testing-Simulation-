@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./server/db:/app/server/db
+    depends_on:
+      - db
+    networks:
+      - ab-testing-network
+
+  db:
+    image: sqlite3:latest
+    volumes:
+      - ./server/db:/data
+    networks:
+      - ab-testing-network
+
+networks:
+  ab-testing-network:
+    driver: bridge

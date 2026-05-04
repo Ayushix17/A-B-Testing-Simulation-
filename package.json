@@ -1,0 +1,38 @@
+{
+  "name": "ab-testing-platform",
+  "version": "1.0.0",
+  "description": "Complete A/B Testing Platform - Statistical Hypothesis Testing with Monte Carlo Simulations",
+  "main": "server/server.js",
+  "scripts": {
+    "install:all": "npm run install:server && npm run install:client",
+    "install:server": "cd server && npm install",
+    "install:client": "cd client && npm install",
+    "build": "cd client && npm run build",
+    "start": "npm run build && npm run start:server",
+    "start:server": "cd server && npm start",
+    "start:client": "cd client && npm start",
+    "dev": "concurrently \"npm run start:server\" \"npm run start:client\"",
+    "test": "cd server && npm test",
+    "reset-db": "cd server && npm run reset-db",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": [
+    "a/b-testing",
+    "hypothesis-testing",
+    "monte-carlo-simulation",
+    "statistics",
+    "react",
+    "express",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
